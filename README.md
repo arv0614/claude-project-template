@@ -1,30 +1,55 @@
 # claude-project-template
 
-Claude Code を任意のプロジェクトで使うための汎用テンプレートです。このリポジトリの中身を新しいプロジェクトにコピーするだけで、初回セットアップの自動化・知見の自動蓄積・サブエージェントへのタスク委譲が有効になります。
+Claude Code を任意のプロジェクトで使うための汎用テンプレートです。`template/` の中身をプロジェクトのルートにコピーするだけで、初回セットアップの自動化・知見の自動蓄積・サブエージェントへのタスク委譲が有効になります。
+
+## セットアップ
+
+### 1. このリポジトリをクローンする
+
+```bash
+git clone https://github.com/arv0614/claude-project-template.git
+```
+
+### 2. テンプレートをプロジェクトにコピーする
+
+新規・既存を問わず、導入したいプロジェクトのルートで以下を実行します（`template/.` の `.` により `.claude/` などの隠しファイルもコピーされます）：
+
+```bash
+cd your-project/
+cp -r /path/to/claude-project-template/template/. .
+```
+
+クローンを手元に残したくない場合はワンライナーでも導入できます：
+
+```bash
+cd your-project/
+git clone --depth 1 https://github.com/arv0614/claude-project-template.git /tmp/cpt \
+  && cp -r /tmp/cpt/template/. . && rm -rf /tmp/cpt
+```
+
+### 3. Claude Code を起動して何か依頼する
+
+`.claude/project.md` に `【要編集】` マーカーが残っているため、Claude が自動的に初回セットアップを開始します：
+
+- リポジトリを調査して構成・コマンドの下書きを作成
+- 調査で分からないこと（本番稼働の有無、固有の落とし穴など）をまとめて質問
+- 回答を反映して `project.md` を完成させてから、本来の依頼に着手
+
+以降は Claude が作業中に得た恒久的な知見（新コマンド、落とし穴、外部API仕様など）を `project.md` や Skills に自動で追記・整理していきます。
 
 ## 構成
 
 ```
-CLAUDE.md                            共通の型（全プロジェクトで編集不要）
-.claude/
-├── project.md                       プロジェクト固有設定（編集するのはここだけ）
-├── agents/
-│   ├── code-reviewer.md             コードレビュー用サブエージェント（読み取り専用・sonnet）
-│   └── dependency-auditor.md        依存の脆弱性・ライセンス監査用サブエージェント（読み取り専用・sonnet）
-└── skills/
-    └── example-skill/               新しいSkillを作る際にコピーする雛形
+template/                            ← この中身をプロジェクトのルートにコピーする
+├── CLAUDE.md                        共通の型（全プロジェクトで編集不要）
+└── .claude/
+    ├── project.md                   プロジェクト固有設定（編集するのはここだけ）
+    ├── agents/
+    │   ├── code-reviewer.md         コードレビュー用サブエージェント（読み取り専用・sonnet）
+    │   └── dependency-auditor.md    依存の脆弱性・ライセンス監査用サブエージェント（読み取り専用・sonnet）
+    └── skills/
+        └── example-skill/           新しいSkillを作る際にコピーする雛形
 ```
-
-## 使い方
-
-1. `CLAUDE.md` と `.claude/` を新しいプロジェクトのルートにコピーする
-2. そのプロジェクトで Claude Code を起動して何か依頼する
-3. `.claude/project.md` に `【要編集】` マーカーが残っているため、Claude が自動的に初回セットアップを開始する
-   - リポジトリを調査して構成・コマンドの下書きを作成
-   - 調査で分からないこと（本番稼働の有無、固有の落とし穴など）をまとめて質問
-   - 回答を反映して `project.md` を完成させてから、本来の依頼に着手
-
-以降は Claude が作業中に得た恒久的な知見（新コマンド、落とし穴、外部API仕様など）を `project.md` や Skills に自動で追記・整理していきます。
 
 ## 各ファイルの役割
 
@@ -56,4 +81,4 @@ CLAUDE.md                            共通の型（全プロジェクトで編�
 
 ## 注意
 
-このリポジトリ自体はテンプレートの原本です。`project.md` の `【要編集】` マーカーは配布用に意図的に残しているため、**このリポジトリ上では埋めないでください。**
+このリポジトリ自体はテンプレートの原本です。`template/.claude/project.md` の `【要編集】` マーカーは配布用に意図的に残しているため、**このリポジトリ上では埋めないでください。**
